@@ -1,0 +1,12 @@
+package com.hospital.mapper;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.hospital.entity.HealthArticle;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+ * 健康资讯Mapper
+ */
+@Mapper
+public interface HealthArticleMapper extends BaseMapper<HealthArticle> {
+}

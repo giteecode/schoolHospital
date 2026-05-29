@@ -1,0 +1,10 @@
+需要安装以下依赖来支持Markdown渲染：
+
+npm install marked highlight.js
+
+或者
+
+yarn add marked highlight.js
+
+marked: Markdown解析库
+highlight.js: 代码高亮库

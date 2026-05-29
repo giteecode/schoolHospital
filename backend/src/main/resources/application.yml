@@ -1,0 +1,102 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: school-hospital
+
+  profiles:
+    active: dev
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/school_hospital?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+
+  redis:
+    host: localhost
+    port: 6379
+    password:
+    database: 0
+    timeout: 3000
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+
+  # 邮件配置
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username: 931708230@qq.com
+    password:
+    properties:
+      mail:
+        smtp:
+          ssl: true
+          socketFactory:
+            class: javax.net.ssl.SSLSocketFactory
+            port: 465
+          auth: true
+          starttls:
+            enable: true
+            required: true
+    default-encoding: UTF-8
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.hospital.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      #      logic-delete-field: deleted
+      #      logic-delete-value: 1
+      #      logic-not-delete-value: 0
+      id-type: auto
+
+# JWT配置
+jwt:
+  secret: school-hospital-secret-key-2024-change-in-production
+  expiration: 7200000
+
+# 支付配置
+payment:
+  # 支付宝沙箱开关：true-使用沙箱支付，false-使用模拟支付
+  alipay-sandbox-enabled: true
+
+# 支付宝沙箱配置
+alipay:
+  sandbox:
+    enabled: true
+    app-id:
+    private-key:
+    alipay-public-key:
+    gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+    notify-url: https://06ad-2409-8938-29c-b79-e5b4-63a7-65ef-e575.ngrok-free.app/api/payment/callback/alipay
+    return-url: http://localhost:3000/patient/payment/result
+  # 生产环境配置（预留）
+  production:
+    enabled: false
+    app-id: your-production-app-id
+    private-key: your-production-private-key
+    alipay-public-key: your-production-alipay-public-key
+    gateway-url: https://openapi.alipay.com/gateway.do
+    notify-url: http://your-domain/api/payment/callback/alipay
+    return-url: http://your-domain/patient/payment/result
+
+# 通义千问配置
+qianwen:
+  api:
+    key:
+  model: qwen-plus
+
+# 文件上传配置
+file:
+  upload:
+    path: uploads
+    domain: http://localhost:8080

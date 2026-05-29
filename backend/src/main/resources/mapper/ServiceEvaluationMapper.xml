@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital.mapper.ServiceEvaluationMapper">
+
+    <!-- 分页查询评价详情（管理员端，含患者和医生信息） -->
+    <select id="selectEvaluationDetailPage" resultType="com.hospital.vo.EvaluationDetailVO">
+        SELECT
+            se.id,
+            se.appointment_id AS appointmentId,
+            a.appointment_no AS appointmentNo,
+            se.patient_id AS patientId,
+            u1.real_name AS patientName,
+            se.doctor_id AS doctorId,
+            u2.real_name AS doctorName,
+            se.service_score AS serviceScore,
+            se.environment_score AS environmentScore,
+            se.attitude_score AS attitudeScore,
+            se.content,
+            se.create_time AS createTime
+        FROM service_evaluation se
+        LEFT JOIN appointment a ON se.appointment_id = a.id
+        LEFT JOIN sys_user u1 ON se.patient_id = u1.id
+        LEFT JOIN sys_user u2 ON se.doctor_id = u2.id
+        WHERE se.deleted = 0
+        <if test="doctorId != null">
+            AND se.doctor_id = #{doctorId}
+        </if>
+        <if test="patientId != null">
+            AND se.patient_id = #{patientId}
+        </if>
+        <if test="startDate != null and startDate != ''">
+            AND DATE(se.create_time) &gt;= #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND DATE(se.create_time) &lt;= #{endDate}
+        </if>
+        ORDER BY se.create_time DESC
+    </select>
+
+    <!-- 查询医生的所有评价 -->
+    <select id="selectByDoctorId" resultType="com.hospital.entity.ServiceEvaluation">
+        SELECT * FROM service_evaluation
+        WHERE doctor_id = #{doctorId} AND deleted = 0
+    </select>
+
+</mapper>
